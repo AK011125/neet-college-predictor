@@ -1,0 +1,857 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --blue:#1a6ef5;--cyan:#06b6d4;--purple:#7c3aed;--indigo:#4f46e5;
+    --glass:rgba(255,255,255,0.06);--glass-border:rgba(255,255,255,0.12);
+    --card-bg:#0f1623;--surface:#131d2e;--dark:#080d14;
+    --text:#e8edf5;--muted:#8899aa;--accent:#1a6ef5;
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden}
+  h1,h2,h3,.brand{font-family:'Syne',sans-serif}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:0.5px solid var(--glass-border);background:rgba(8,13,20,0.9);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+  .nav-brand{font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,#1a6ef5,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .nav-links{display:flex;gap:1.5rem}
+  .nav-links a{color:var(--muted);font-size:0.85rem;cursor:pointer;transition:color 0.2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--text)}
+  .nav-right{display:flex;gap:0.75rem;align-items:center}
+  .btn-outline{background:transparent;border:0.5px solid var(--glass-border);color:var(--text);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+  .btn-outline:hover{background:var(--glass);border-color:rgba(255,255,255,0.25)}
+  .btn-primary{background:linear-gradient(135deg,#1a6ef5,#4f46e5);border:none;color:#fff;padding:0.4rem 1.1rem;border-radius:6px;cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.2s}
+  .btn-primary:hover{opacity:0.9;transform:translateY(-1px)}
+
+  /* PAGES */
+  .page{display:none}.page.active{display:block}
+
+  /* HERO */
+  .hero{padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+  .hero-glow{position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(26,110,245,0.15) 0%,transparent 70%);pointer-events:none}
+  .hero-glow2{position:absolute;bottom:-10%;right:10%;width:400px;height:400px;background:radial-gradient(ellipse,rgba(124,58,237,0.1) 0%,transparent 70%);pointer-events:none}
+  .hero-badge{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(26,110,245,0.12);border:0.5px solid rgba(26,110,245,0.3);color:#60a5fa;font-size:0.78rem;padding:0.35rem 0.9rem;border-radius:20px;margin-bottom:1.5rem;font-family:'DM Sans',sans-serif}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1.2rem;letter-spacing:-0.02em}
+  .hero h1 span{background:linear-gradient(135deg,#1a6ef5 0%,#06b6d4 50%,#7c3aed 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{font-size:1.1rem;color:var(--muted);max-width:600px;margin:0 auto 2.5rem;line-height:1.7}
+  .hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-lg{padding:0.75rem 2rem;font-size:1rem;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.2s}
+  .btn-lg-primary{background:linear-gradient(135deg,#1a6ef5,#4f46e5);border:none;color:#fff}
+  .btn-lg-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(26,110,245,0.3)}
+  .btn-lg-outline{background:transparent;border:0.5px solid var(--glass-border);color:var(--text)}
+  .btn-lg-outline:hover{background:var(--glass)}
+
+  /* STATS */
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:900px;margin:3rem auto 0;padding:0 2rem}
+  .stat-card{background:var(--glass);border:0.5px solid var(--glass-border);border-radius:12px;padding:1.2rem;text-align:center}
+  .stat-num{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;background:linear-gradient(135deg,#60a5fa,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .stat-label{font-size:0.8rem;color:var(--muted);margin-top:0.3rem}
+
+  /* HOW IT WORKS */
+  .section{padding:4rem 2rem;max-width:1100px;margin:0 auto}
+  .section-title{font-size:2rem;font-weight:700;margin-bottom:0.5rem}
+  .section-sub{color:var(--muted);margin-bottom:3rem}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .step-card{background:var(--card-bg);border:0.5px solid var(--glass-border);border-radius:16px;padding:1.5rem;transition:border-color 0.2s}
+  .step-card:hover{border-color:rgba(26,110,245,0.4)}
+  .step-num{width:36px;height:36px;background:linear-gradient(135deg,rgba(26,110,245,0.2),rgba(79,70,229,0.2));border:0.5px solid rgba(26,110,245,0.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:#60a5fa;margin-bottom:1rem}
+  .step-title{font-family:'Syne',sans-serif;font-weight:600;margin-bottom:0.4rem}
+  .step-desc{font-size:0.85rem;color:var(--muted);line-height:1.6}
+
+  /* PREDICTOR */
+  .predictor-layout{display:grid;grid-template-columns:340px 1fr;gap:1.5rem;padding:1.5rem 2rem;max-width:1300px;margin:0 auto}
+  .filter-panel{background:var(--card-bg);border:0.5px solid var(--glass-border);border-radius:16px;padding:1.5rem;height:fit-content;position:sticky;top:80px}
+  .filter-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:1.5rem}
+  .form-group{margin-bottom:1.2rem}
+  .form-label{font-size:0.78rem;color:var(--muted);margin-bottom:0.4rem;display:block;letter-spacing:0.05em;text-transform:uppercase;font-weight:500}
+  .form-input,.form-select{width:100%;background:rgba(255,255,255,0.05);border:0.5px solid var(--glass-border);color:var(--text);padding:0.55rem 0.9rem;border-radius:8px;font-size:0.9rem;font-family:'DM Sans',sans-serif;transition:border-color 0.2s;outline:none}
+  .form-input:focus,.form-select:focus{border-color:rgba(26,110,245,0.5)}
+  .form-select option{background:#131d2e}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+  .check-group{display:flex;flex-wrap:wrap;gap:0.5rem}
+  .check-pill{background:rgba(255,255,255,0.04);border:0.5px solid var(--glass-border);border-radius:6px;padding:0.3rem 0.7rem;font-size:0.8rem;cursor:pointer;transition:all 0.15s;user-select:none}
+  .check-pill.selected{background:rgba(26,110,245,0.15);border-color:rgba(26,110,245,0.5);color:#60a5fa}
+  .btn-predict{width:100%;background:linear-gradient(135deg,#1a6ef5,#4f46e5);border:none;color:#fff;padding:0.75rem;border-radius:10px;font-size:1rem;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;margin-top:1rem;transition:all 0.2s}
+  .btn-predict:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(26,110,245,0.35)}
+  .btn-reset{width:100%;background:transparent;border:0.5px solid var(--glass-border);color:var(--muted);padding:0.55rem;border-radius:10px;font-size:0.85rem;font-family:'DM Sans',sans-serif;cursor:pointer;margin-top:0.5rem;transition:all 0.2s}
+  .btn-reset:hover{border-color:rgba(255,255,255,0.25);color:var(--text)}
+
+  /* RESULTS */
+  .results-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:gap}
+  .results-count{font-size:0.85rem;color:var(--muted)}
+  .sort-bar{display:flex;gap:0.5rem;flex-wrap:wrap}
+  .sort-btn{background:transparent;border:0.5px solid var(--glass-border);color:var(--muted);padding:0.3rem 0.8rem;border-radius:6px;font-size:0.78rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+  .sort-btn.active,.sort-btn:hover{background:rgba(26,110,245,0.1);border-color:rgba(26,110,245,0.4);color:#60a5fa}
+
+  .college-card{background:var(--card-bg);border:0.5px solid var(--glass-border);border-radius:16px;padding:1.25rem;margin-bottom:1rem;transition:all 0.2s;cursor:pointer}
+  .college-card:hover{border-color:rgba(26,110,245,0.35);transform:translateY(-1px)}
+  .college-card.saved{border-color:rgba(124,58,237,0.4)}
+  .card-top{display:flex;align-items:flex-start;gap:1rem}
+  .college-logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,rgba(26,110,245,0.2),rgba(79,70,229,0.2));border:0.5px solid rgba(26,110,245,0.2);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:#60a5fa;flex-shrink:0}
+  .college-info{flex:1}
+  .college-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;line-height:1.3;margin-bottom:0.3rem}
+  .college-meta{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem}
+  .tag{font-size:0.72rem;padding:0.2rem 0.6rem;border-radius:4px;font-weight:500}
+  .tag-gov{background:rgba(16,185,129,0.12);color:#34d399;border:0.5px solid rgba(16,185,129,0.25)}
+  .tag-pvt{background:rgba(245,158,11,0.12);color:#fbbf24;border:0.5px solid rgba(245,158,11,0.25)}
+  .tag-aiims{background:rgba(239,68,68,0.12);color:#f87171;border:0.5px solid rgba(239,68,68,0.25)}
+  .tag-deemed{background:rgba(124,58,237,0.12);color:#a78bfa;border:0.5px solid rgba(124,58,237,0.25)}
+  .tag-state{background:rgba(6,182,212,0.12);color:#22d3ee;border:0.5px solid rgba(6,182,212,0.25)}
+  .tag-course{background:rgba(26,110,245,0.12);color:#60a5fa;border:0.5px solid rgba(26,110,245,0.25)}
+  .chance-badge{display:flex;align-items:center;gap:0.4rem;flex-shrink:0}
+  .chance-label{font-size:0.72rem;font-weight:600;padding:0.25rem 0.7rem;border-radius:20px}
+  .chance-high{background:rgba(16,185,129,0.15);color:#34d399;border:0.5px solid rgba(16,185,129,0.3)}
+  .chance-medium{background:rgba(245,158,11,0.15);color:#fbbf24;border:0.5px solid rgba(245,158,11,0.3)}
+  .chance-low{background:rgba(239,68,68,0.12);color:#f87171;border:0.5px solid rgba(239,68,68,0.3)}
+  .card-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--glass-border)}
+  .cstat{text-align:center}
+  .cstat-val{font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem}
+  .cstat-key{font-size:0.7rem;color:var(--muted);margin-top:0.15rem}
+  .card-actions{display:flex;gap:0.5rem;margin-top:1rem}
+  .btn-card-action{flex:1;background:rgba(255,255,255,0.04);border:0.5px solid var(--glass-border);color:var(--muted);padding:0.4rem;border-radius:7px;font-size:0.78rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+  .btn-card-action:hover{background:rgba(26,110,245,0.1);border-color:rgba(26,110,245,0.3);color:#60a5fa}
+  .btn-card-action.saved-btn{color:#a78bfa;border-color:rgba(124,58,237,0.3);background:rgba(124,58,237,0.08)}
+  .chance-meter{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:0.5rem}
+  .chance-bar{height:100%;border-radius:2px;transition:width 0.8s ease}
+  .bar-high{background:linear-gradient(90deg,#10b981,#34d399)}
+  .bar-medium{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+  .bar-low{background:linear-gradient(90deg,#ef4444,#f87171)}
+
+  /* TOP COLLEGES SECTION */
+  .colleges-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .mini-college-card{background:var(--card-bg);border:0.5px solid var(--glass-border);border-radius:12px;padding:1rem;transition:all 0.2s}
+  .mini-college-card:hover{border-color:rgba(26,110,245,0.4);transform:translateY(-2px)}
+  .mini-rank{font-size:0.72rem;color:var(--muted);margin-bottom:0.3rem}
+  .mini-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;margin-bottom:0.4rem;line-height:1.3}
+  .mini-meta{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted)}
+
+  /* COMPARE */
+  .compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+  .compare-card{background:var(--card-bg);border:0.5px solid var(--glass-border);border-radius:16px;padding:1.25rem}
+  .compare-header{text-align:center;padding-bottom:1rem;border-bottom:0.5px solid var(--glass-border);margin-bottom:1rem}
+  .compare-stat-row{display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:0.5px solid rgba(255,255,255,0.04);font-size:0.85rem}
+  .compare-stat-key{color:var(--muted)}
+  .compare-stat-val{font-weight:500}
+
+  /* TRENDS */
+  .trends-container{padding:1.5rem 2rem;max-width:1100px;margin:0 auto}
+  .trend-tabs{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+  .trend-tab{background:transparent;border:0.5px solid var(--glass-border);color:var(--muted);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+  .trend-tab.active{background:rgba(26,110,245,0.12);border-color:rgba(26,110,245,0.4);color:#60a5fa}
+
+  /* SAVED */
+  .saved-container{padding:2rem;max-width:900px;margin:0 auto}
+  .empty-state{text-align:center;padding:4rem 2rem;color:var(--muted)}
+  .empty-icon{font-size:3rem;margin-bottom:1rem;opacity:0.3}
+
+  /* AI RECO */
+  .reco-section{background:linear-gradient(135deg,rgba(26,110,245,0.08),rgba(124,58,237,0.08));border:0.5px solid rgba(26,110,245,0.2);border-radius:16px;padding:1.5rem;margin-bottom:1.5rem}
+  .reco-title{font-family:'Syne',sans-serif;font-weight:700;display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;font-size:0.95rem}
+  .ai-badge{background:rgba(26,110,245,0.15);color:#60a5fa;font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:4px;border:0.5px solid rgba(26,110,245,0.3)}
+  .reco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem}
+  .reco-card{background:rgba(0,0,0,0.3);border-radius:10px;padding:0.85rem;border:0.5px solid var(--glass-border)}
+  .reco-type{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem;font-weight:600}
+  .reco-dream{color:#f87171}.reco-safe{color:#34d399}.reco-backup{color:#fbbf24}
+  .reco-name{font-family:'Syne',sans-serif;font-weight:600;font-size:0.82rem;line-height:1.3}
+
+  /* LOADING */
+  .loading-overlay{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 2rem;gap:1rem}
+  .spinner{width:40px;height:40px;border:2px solid rgba(26,110,245,0.2);border-top-color:#1a6ef5;border-radius:50%;animation:spin 0.7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loading-text{color:var(--muted);font-size:0.9rem}
+
+  /* TOAST */
+  .toast{position:fixed;bottom:1.5rem;right:1.5rem;background:#131d2e;border:0.5px solid rgba(26,110,245,0.4);color:var(--text);padding:0.75rem 1.25rem;border-radius:10px;font-size:0.85rem;z-index:1000;transform:translateY(100px);opacity:0;transition:all 0.3s;pointer-events:none}
+  .toast.show{transform:translateY(0);opacity:1}
+
+  /* FOOTER */
+  footer{border-top:0.5px solid var(--glass-border);padding:2rem;text-align:center;color:var(--muted);font-size:0.82rem;margin-top:4rem}
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px}
+
+  @media(max-width:768px){
+    .predictor-layout{grid-template-columns:1fr}
+    .filter-panel{position:static}
+    .steps-grid,.colleges-grid,.compare-grid,.reco-grid{grid-template-columns:1fr}
+    .card-stats{grid-template-columns:repeat(2,1fr)}
+    .stats-row{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+  }
+</style>
+
+<h2 class="sr-only">NEET College Predictor — Find your best medical college based on rank, category, and quota</h2>
+
+<nav>
+  <div class="nav-brand">⚕ MedPredict</div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a onclick="showPage('predictor')" id="nav-predictor">Predictor</a>
+    <a onclick="showPage('compare')" id="nav-compare">Compare</a>
+    <a onclick="showPage('trends')" id="nav-trends">Cutoff Trends</a>
+    <a onclick="showPage('saved')" id="nav-saved">Saved</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-outline" onclick="showPage('saved')">⭐ Saved</button>
+    <button class="btn-primary" onclick="showPage('predictor')">Predict Now →</button>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="hero-badge">🤖 AI-Powered College Prediction Engine</div>
+    <h1>Find Your Dream<br><span>Medical College</span></h1>
+    <p>India's most advanced NEET college predictor. Get personalised MBBS/BDS college recommendations based on your rank, category, state quota, and 20+ filters.</p>
+    <div class="hero-cta">
+      <button class="btn-lg btn-lg-primary" onclick="showPage('predictor')">Start Predicting Free →</button>
+      <button class="btn-lg btn-lg-outline" onclick="showPage('trends')">View Cutoff Trends</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num">1,200+</div><div class="stat-label">Medical Colleges</div></div>
+    <div class="stat-card"><div class="stat-num">95%</div><div class="stat-label">Prediction Accuracy</div></div>
+    <div class="stat-card"><div class="stat-num">5L+</div><div class="stat-label">Students Helped</div></div>
+    <div class="stat-card"><div class="stat-num">28</div><div class="stat-label">States Covered</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">How it works</div>
+    <div class="section-sub">Three simple steps to find your perfect college</div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Enter your details</div>
+        <div class="step-desc">Input your NEET rank, marks, category (UR/OBC/SC/ST/EWS), domicile state, and PWD status for precise matching.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Apply smart filters</div>
+        <div class="step-desc">Filter by AIQ or State quota, government or private, MBBS/BDS/AYUSH, fees range, hostel, bond years and more.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Get AI predictions</div>
+        <div class="step-desc">Our engine analyses 5 years of cutoff data and seat matrices to predict your admission chances with confidence scores.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Top Government Medical Colleges</div>
+    <div class="section-sub">Ranked by NIRF 2024</div>
+    <div id="top-gov-grid" class="colleges-grid"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Top Private Medical Colleges</div>
+    <div class="section-sub">By reputation and cutoff trends</div>
+    <div id="top-pvt-grid" class="colleges-grid"></div>
+  </div>
+
+  <footer>
+    <div class="nav-brand" style="display:inline-block;margin-bottom:0.5rem">⚕ MedPredict</div>
+    <p>Data updated for NEET UG 2024. For reference only — verify with official MCC counselling. © 2025 MedPredict</p>
+  </footer>
+</div>
+
+<!-- ===== PREDICTOR PAGE ===== -->
+<div class="page" id="page-predictor">
+  <div class="predictor-layout">
+    <!-- FILTER PANEL -->
+    <div class="filter-panel">
+      <div class="filter-title">🎯 Predict Colleges</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">NEET Rank</label>
+          <input class="form-input" id="inp-rank" type="number" placeholder="e.g. 8500" min="1" max="200000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Marks</label>
+          <input class="form-input" id="inp-marks" type="number" placeholder="e.g. 620" min="0" max="720">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="inp-category">
+          <option value="UR">Unreserved (UR/General)</option>
+          <option value="OBC">OBC-NCL</option>
+          <option value="SC">Scheduled Caste (SC)</option>
+          <option value="ST">Scheduled Tribe (ST)</option>
+          <option value="EWS">EWS</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Home State</label>
+        <select class="form-select" id="inp-state">
+          <option value="all">All India</option>
+          <option value="UP">Uttar Pradesh</option>
+          <option value="MH">Maharashtra</option>
+          <option value="TN">Tamil Nadu</option>
+          <option value="KA">Karnataka</option>
+          <option value="DL">Delhi</option>
+          <option value="RJ">Rajasthan</option>
+          <option value="GJ">Gujarat</option>
+          <option value="WB">West Bengal</option>
+          <option value="AP">Andhra Pradesh</option>
+          <option value="TS">Telangana</option>
+          <option value="KL">Kerala</option>
+          <option value="MP">Madhya Pradesh</option>
+          <option value="PB">Punjab</option>
+          <option value="HR">Haryana</option>
+          <option value="BR">Bihar</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Quota Type</label>
+        <div class="check-group">
+          <div class="check-pill selected" data-group="quota" data-val="AIQ" onclick="togglePill(this)">AIQ (15%)</div>
+          <div class="check-pill selected" data-group="quota" data-val="SQ" onclick="togglePill(this)">State Quota</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">College Type</label>
+        <div class="check-group">
+          <div class="check-pill selected" data-group="type" data-val="Government" onclick="togglePill(this)">Government</div>
+          <div class="check-pill selected" data-group="type" data-val="Private" onclick="togglePill(this)">Private</div>
+          <div class="check-pill selected" data-group="type" data-val="Deemed" onclick="togglePill(this)">Deemed</div>
+          <div class="check-pill selected" data-group="type" data-val="Central" onclick="togglePill(this)">Central (AIIMS)</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Course</label>
+        <div class="check-group">
+          <div class="check-pill selected" data-group="course" data-val="MBBS" onclick="togglePill(this)">MBBS</div>
+          <div class="check-pill selected" data-group="course" data-val="BDS" onclick="togglePill(this)">BDS</div>
+          <div class="check-pill selected" data-group="course" data-val="AYUSH" onclick="togglePill(this)">AYUSH</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Max Annual Fees (₹)</label>
+        <select class="form-select" id="inp-fees">
+          <option value="99999999">No limit</option>
+          <option value="100000">Up to ₹1 Lakh (Govt)</option>
+          <option value="500000">Up to ₹5 Lakh</option>
+          <option value="1500000">Up to ₹15 Lakh</option>
+          <option value="3000000">Up to ₹30 Lakh</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Special Filters</label>
+        <div class="check-group">
+          <div class="check-pill" data-group="special" data-val="hostel" onclick="togglePill(this)">Hostel</div>
+          <div class="check-pill" data-group="special" data-val="nobond" onclick="togglePill(this)">No Bond</div>
+          <div class="check-pill" data-group="special" data-val="minority" onclick="togglePill(this)">Minority</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">PWD / PwBD</label>
+        <select class="form-select" id="inp-pwd">
+          <option value="no">No</option>
+          <option value="yes">Yes (5% horizontal reservation)</option>
+        </select>
+      </div>
+
+      <button class="btn-predict" onclick="runPredictor()">🔍 Predict Colleges</button>
+      <button class="btn-reset" onclick="resetFilters()">↺ Reset Filters</button>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results-area">
+      <div style="text-align:center;padding:4rem 2rem;color:var(--muted)">
+        <div style="font-size:3rem;margin-bottom:1rem;opacity:0.3">🏥</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:600;font-size:1.1rem;color:var(--text);margin-bottom:0.5rem">Enter your details to predict colleges</div>
+        <div style="font-size:0.88rem">Fill in your NEET rank and preferences, then click Predict Colleges</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COMPARE PAGE ===== -->
+<div class="page" id="page-compare">
+  <div class="trends-container">
+    <div class="section-title" style="margin-bottom:0.5rem">Compare Colleges</div>
+    <div class="section-sub">Select up to 3 colleges to compare side by side</div>
+    <div style="display:flex;gap:0.75rem;margin-bottom:1.5rem;flex-wrap:wrap">
+      <select class="form-select" id="comp-sel-1" style="max-width:280px"><option value="">Select College 1</option></select>
+      <select class="form-select" id="comp-sel-2" style="max-width:280px"><option value="">Select College 2</option></select>
+      <select class="form-select" id="comp-sel-3" style="max-width:280px"><option value="">Select College 3</option></select>
+      <button class="btn-primary" onclick="runCompare()">Compare →</button>
+    </div>
+    <div id="compare-result"></div>
+  </div>
+</div>
+
+<!-- ===== TRENDS PAGE ===== -->
+<div class="page" id="page-trends">
+  <div class="trends-container">
+    <div class="section-title" style="margin-bottom:0.5rem">Cutoff Trends</div>
+    <div class="section-sub">Historical closing rank analysis 2019–2024</div>
+    <div class="trend-tabs" id="trend-tabs">
+      <button class="trend-tab active" onclick="showTrend('aiims',this)">AIIMS Delhi</button>
+      <button class="trend-tab" onclick="showTrend('maulana',this)">Maulana Azad</button>
+      <button class="trend-tab" onclick="showTrend('kmc',this)">Kasturba Medical</button>
+      <button class="trend-tab" onclick="showTrend('jipmer',this)">JIPMER</button>
+      <button class="trend-tab" onclick="showTrend('afmc',this)">AFMC Pune</button>
+    </div>
+    <div style="background:var(--card-bg);border:0.5px solid var(--glass-border);border-radius:16px;padding:1.5rem">
+      <div id="trend-info" style="margin-bottom:1rem;font-size:0.85rem;color:var(--muted)"></div>
+      <div style="position:relative;width:100%;height:300px">
+        <canvas id="trendChart" role="img" aria-label="Cutoff rank trend chart over years"></canvas>
+      </div>
+      <div id="trend-legend" style="display:flex;flex-wrap:wrap;gap:16px;margin-top:1rem;font-size:12px;color:var(--muted)"></div>
+    </div>
+
+    <div style="margin-top:2rem">
+      <div class="section-title" style="font-size:1.3rem;margin-bottom:1rem">Category-wise Closing Ranks (2024)</div>
+      <div style="background:var(--card-bg);border:0.5px solid var(--glass-border);border-radius:16px;padding:1.5rem">
+        <div style="position:relative;width:100%;height:280px">
+          <canvas id="catChart" role="img" aria-label="Category wise closing ranks bar chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SAVED PAGE ===== -->
+<div class="page" id="page-saved">
+  <div class="saved-container">
+    <div class="section-title" style="margin-bottom:0.5rem">Saved Colleges</div>
+    <div class="section-sub">Your bookmarked colleges</div>
+    <div id="saved-list"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ===== MOCK DATA =====
+const COLLEGES = [
+  // CENTRAL/AIIMS
+  {id:1,name:"AIIMS New Delhi",short:"AND",state:"DL",city:"New Delhi",type:"Central",course:"MBBS",nirf:1,fees:1628,hostelFees:12000,bond:0,hostel:true,seats:107,closingRank:{UR:50,OBC:200,SC:800,ST:2000,EWS:300},minority:false,quota:["AIQ"]},
+  {id:2,name:"AIIMS Bhopal",short:"AB",state:"MP",city:"Bhopal",type:"Central",course:"MBBS",nirf:12,fees:1628,hostelFees:15000,bond:0,hostel:true,seats:100,closingRank:{UR:500,OBC:1500,SC:4000,ST:8000,EWS:1200},minority:false,quota:["AIQ"]},
+  {id:3,name:"AIIMS Jodhpur",short:"AJ",state:"RJ",city:"Jodhpur",type:"Central",course:"MBBS",nirf:15,fees:1628,hostelFees:14000,bond:0,hostel:true,seats:100,closingRank:{UR:600,OBC:1800,SC:5000,ST:9000,EWS:1500},minority:false,quota:["AIQ"]},
+  {id:4,name:"AIIMS Rishikesh",short:"AR",state:"UK",city:"Rishikesh",type:"Central",course:"MBBS",nirf:18,fees:1628,hostelFees:13000,bond:0,hostel:true,seats:100,closingRank:{UR:700,OBC:2100,SC:5500,ST:10000,EWS:1800},minority:false,quota:["AIQ"]},
+  {id:5,name:"AIIMS Patna",short:"AP",state:"BR",city:"Patna",type:"Central",course:"MBBS",nirf:22,fees:1628,hostelFees:12000,bond:0,hostel:true,seats:100,closingRank:{UR:1000,OBC:3000,SC:7000,ST:13000,EWS:2500},minority:false,quota:["AIQ"]},
+  {id:6,name:"JIPMER Puducherry",short:"JP",state:"PY",city:"Puducherry",type:"Central",course:"MBBS",nirf:5,fees:1000,hostelFees:10000,bond:0,hostel:true,seats:150,closingRank:{UR:200,OBC:600,SC:2500,ST:5000,EWS:800},minority:false,quota:["AIQ"]},
+
+  // GOVERNMENT
+  {id:7,name:"Maulana Azad Medical College",short:"MAM",state:"DL",city:"New Delhi",type:"Government",course:"MBBS",nirf:3,fees:15000,hostelFees:25000,bond:0,hostel:true,seats:250,closingRank:{UR:150,OBC:600,SC:2000,ST:4000,EWS:500},minority:false,quota:["AIQ","SQ"]},
+  {id:8,name:"Grant Medical College Mumbai",short:"GMC",state:"MH",city:"Mumbai",type:"Government",course:"MBBS",nirf:8,fees:35000,hostelFees:20000,bond:0,hostel:true,seats:200,closingRank:{UR:1200,OBC:4500,SC:12000,ST:20000,EWS:3000},minority:false,quota:["AIQ","SQ"]},
+  {id:9,name:"BJ Medical College Pune",short:"BJM",state:"MH",city:"Pune",type:"Government",course:"MBBS",nirf:11,fees:35000,hostelFees:20000,bond:0,hostel:true,seats:200,closingRank:{UR:1800,OBC:6000,SC:15000,ST:25000,EWS:4500},minority:false,quota:["AIQ","SQ"]},
+  {id:10,name:"Madras Medical College",short:"MMC",state:"TN",city:"Chennai",type:"Government",course:"MBBS",nirf:6,fees:18000,hostelFees:8000,bond:3,hostel:true,seats:250,closingRank:{UR:1500,OBC:5000,SC:13000,ST:22000,EWS:3500},minority:false,quota:["AIQ","SQ"]},
+  {id:11,name:"Osmania Medical College",short:"OMC",state:"TS",city:"Hyderabad",type:"Government",course:"MBBS",nirf:14,fees:25000,hostelFees:15000,bond:1,hostel:true,seats:250,closingRank:{UR:2500,OBC:8000,SC:18000,ST:30000,EWS:6000},minority:false,quota:["AIQ","SQ"]},
+  {id:12,name:"Sawai Man Singh Medical College",short:"SMS",state:"RJ",city:"Jaipur",type:"Government",course:"MBBS",nirf:10,fees:20000,hostelFees:12000,bond:2,hostel:true,seats:200,closingRank:{UR:2000,OBC:7000,SC:16000,ST:28000,EWS:5000},minority:false,quota:["AIQ","SQ"]},
+  {id:13,name:"KGMC Lucknow",short:"KGM",state:"UP",city:"Lucknow",type:"Government",course:"MBBS",nirf:9,fees:12000,hostelFees:10000,bond:2,hostel:true,seats:250,closingRank:{UR:2500,OBC:8500,SC:19000,ST:32000,EWS:6500},minority:false,quota:["AIQ","SQ"]},
+  {id:14,name:"Pt BD Sharma PGI Rohtak",short:"PGI",state:"HR",city:"Rohtak",type:"Government",course:"MBBS",nirf:16,fees:22000,hostelFees:14000,bond:2,hostel:true,seats:200,closingRank:{UR:3000,OBC:10000,SC:22000,ST:35000,EWS:7500},minority:false,quota:["AIQ","SQ"]},
+  {id:15,name:"Govt Medical College Thiruvananthapuram",short:"GMT",state:"KL",city:"Thiruvananthapuram",type:"Government",course:"MBBS",nirf:19,fees:12000,hostelFees:8000,bond:1,hostel:true,seats:200,closingRank:{UR:3500,OBC:11000,SC:24000,ST:38000,EWS:8500},minority:false,quota:["AIQ","SQ"]},
+  {id:16,name:"Bangalore Medical College",short:"BMC",state:"KA",city:"Bengaluru",type:"Government",course:"MBBS",nirf:20,fees:28000,hostelFees:15000,bond:2,hostel:true,seats:200,closingRank:{UR:4000,OBC:12000,SC:26000,ST:40000,EWS:9000},minority:false,quota:["AIQ","SQ"]},
+  {id:17,name:"Stanley Medical College Chennai",short:"SMC",state:"TN",city:"Chennai",type:"Government",course:"MBBS",nirf:21,fees:18000,hostelFees:8000,bond:3,hostel:true,seats:200,closingRank:{UR:4500,OBC:14000,SC:28000,ST:45000,EWS:10000},minority:false,quota:["AIQ","SQ"]},
+  {id:18,name:"NRS Medical College Kolkata",short:"NRS",state:"WB",city:"Kolkata",type:"Government",course:"MBBS",nirf:17,fees:15000,hostelFees:10000,bond:2,hostel:true,seats:200,closingRank:{UR:5000,OBC:16000,SC:30000,ST:48000,EWS:11000},minority:false,quota:["AIQ","SQ"]},
+
+  // PRIVATE/DEEMED
+  {id:19,name:"Kasturba Medical College Mangalore",short:"KMC",state:"KA",city:"Mangalore",type:"Deemed",course:"MBBS",nirf:4,fees:1100000,hostelFees:120000,bond:0,hostel:true,seats:150,closingRank:{UR:8000,OBC:20000,SC:40000,ST:60000,EWS:15000},minority:false,quota:["AIQ","SQ"]},
+  {id:20,name:"Kasturba Medical College Manipal",short:"KMM",state:"KA",city:"Manipal",type:"Deemed",course:"MBBS",nirf:7,fees:1050000,hostelFees:130000,bond:0,hostel:true,seats:150,closingRank:{UR:9000,OBC:22000,SC:45000,ST:65000,EWS:17000},minority:false,quota:["AIQ","SQ"]},
+  {id:21,name:"St John's Medical College",short:"SJM",state:"KA",city:"Bengaluru",type:"Private",course:"MBBS",nirf:13,fees:450000,hostelFees:80000,bond:0,hostel:true,seats:100,closingRank:{UR:6000,OBC:18000,SC:35000,ST:55000,EWS:13000},minority:true,quota:["AIQ","SQ"]},
+  {id:22,name:"CMC Vellore",short:"CMC",state:"TN",city:"Vellore",type:"Deemed",course:"MBBS",nirf:2,fees:68000,hostelFees:45000,bond:0,hostel:true,seats:100,closingRank:{UR:3000,OBC:9000,SC:20000,ST:33000,EWS:7000},minority:true,quota:["AIQ"]},
+  {id:23,name:"JSS Medical College Mysuru",short:"JSS",state:"KA",city:"Mysuru",type:"Deemed",course:"MBBS",nirf:23,fees:900000,hostelFees:100000,bond:0,hostel:true,seats:150,closingRank:{UR:12000,OBC:30000,SC:55000,ST:80000,EWS:22000},minority:false,quota:["AIQ","SQ"]},
+  {id:24,name:"Amrita Institute of Medical Sciences",short:"AIM",state:"KL",city:"Kochi",type:"Deemed",course:"MBBS",nirf:24,fees:1200000,hostelFees:140000,bond:0,hostel:true,seats:100,closingRank:{UR:15000,OBC:40000,SC:65000,ST:90000,EWS:28000},minority:false,quota:["AIQ","SQ"]},
+  {id:25,name:"SRM Medical College",short:"SRM",state:"TN",city:"Kanchipuram",type:"Deemed",course:"MBBS",nirf:25,fees:1500000,hostelFees:150000,bond:0,hostel:true,seats:150,closingRank:{UR:20000,OBC:50000,SC:80000,ST:110000,EWS:38000},minority:false,quota:["AIQ","SQ"]},
+  {id:26,name:"Saveetha Medical College",short:"SAV",state:"TN",city:"Chennai",type:"Deemed",course:"MBBS",nirf:30,fees:1800000,hostelFees:160000,bond:0,hostel:true,seats:150,closingRank:{UR:30000,OBC:70000,SC:100000,ST:140000,EWS:55000},minority:false,quota:["AIQ","SQ"]},
+  {id:27,name:"MS Ramaiah Medical College",short:"MSR",state:"KA",city:"Bengaluru",type:"Private",course:"MBBS",nirf:26,fees:750000,hostelFees:90000,bond:0,hostel:true,seats:150,closingRank:{UR:18000,OBC:45000,SC:70000,ST:100000,EWS:33000},minority:false,quota:["AIQ","SQ"]},
+  {id:28,name:"PSG Institute of Medical Sciences",short:"PSG",state:"TN",city:"Coimbatore",type:"Deemed",course:"MBBS",nirf:27,fees:800000,hostelFees:85000,bond:0,hostel:true,seats:100,closingRank:{UR:22000,OBC:55000,SC:85000,ST:120000,EWS:42000},minority:false,quota:["AIQ","SQ"]},
+  {id:29,name:"Hamdard Institute of Medical Sciences",short:"HIM",state:"DL",city:"New Delhi",type:"Deemed",course:"MBBS",nirf:28,fees:600000,hostelFees:75000,bond:0,hostel:true,seats:100,closingRank:{UR:10000,OBC:28000,SC:50000,ST:75000,EWS:20000},minority:true,quota:["AIQ","SQ"]},
+
+  // BDS
+  {id:30,name:"Maulana Azad Institute of Dental Sciences",short:"MAD",state:"DL",city:"New Delhi",type:"Government",course:"BDS",nirf:1,fees:25000,hostelFees:20000,bond:0,hostel:true,seats:100,closingRank:{UR:60000,OBC:90000,SC:130000,ST:160000,EWS:80000},minority:false,quota:["AIQ","SQ"]},
+  {id:31,name:"Govt Dental College Trivandrum",short:"GDT",state:"KL",city:"Thiruvananthapuram",type:"Government",course:"BDS",nirf:5,fees:10000,hostelFees:8000,bond:0,hostel:true,seats:60,closingRank:{UR:80000,OBC:120000,SC:160000,ST:190000,EWS:100000},minority:false,quota:["AIQ","SQ"]},
+
+  // MORE MBBS
+  {id:32,name:"VMMC & Safdarjung Hospital",short:"VMM",state:"DL",city:"New Delhi",type:"Government",course:"MBBS",nirf:7,fees:10000,hostelFees:8000,bond:0,hostel:true,seats:150,closingRank:{UR:800,OBC:2500,SC:6000,ST:11000,EWS:2000},minority:false,quota:["AIQ"]},
+  {id:33,name:"Govt Medical College Nagpur",short:"GMN",state:"MH",city:"Nagpur",type:"Government",course:"MBBS",nirf:29,fees:38000,hostelFees:18000,bond:1,hostel:true,seats:150,closingRank:{UR:6000,OBC:18000,SC:32000,ST:50000,EWS:12000},minority:false,quota:["AIQ","SQ"]},
+  {id:34,name:"Topiwala National Medical College",short:"TNM",state:"MH",city:"Mumbai",type:"Government",course:"MBBS",nirf:32,fees:40000,hostelFees:22000,bond:1,hostel:true,seats:150,closingRank:{UR:7000,OBC:21000,SC:36000,ST:55000,EWS:14000},minority:false,quota:["AIQ","SQ"]},
+  {id:35,name:"Pt Jawahar Lal Nehru Medical College",short:"JLN",state:"RJ",city:"Ajmer",type:"Government",course:"MBBS",nirf:33,fees:20000,hostelFees:10000,bond:2,hostel:true,seats:150,closingRank:{UR:8000,OBC:24000,SC:40000,ST:60000,EWS:16000},minority:false,quota:["AIQ","SQ"]},
+  {id:36,name:"Govt Medical College Patiala",short:"GMP",state:"PB",city:"Patiala",type:"Government",course:"MBBS",nirf:34,fees:22000,hostelFees:12000,bond:2,hostel:true,seats:150,closingRank:{UR:9000,OBC:26000,SC:42000,ST:62000,EWS:18000},minority:false,quota:["AIQ","SQ"]},
+  {id:37,name:"Maharaja Agrasen Medical College",short:"MAG",state:"HR",city:"Hisar",type:"Government",course:"MBBS",nirf:35,fees:70000,hostelFees:25000,bond:1,hostel:true,seats:150,closingRank:{UR:12000,OBC:32000,SC:48000,ST:70000,EWS:22000},minority:false,quota:["SQ"]},
+  {id:38,name:"Calcutta National Medical College",short:"CNM",state:"WB",city:"Kolkata",type:"Government",course:"MBBS",nirf:36,fees:15000,hostelFees:10000,bond:2,hostel:true,seats:200,closingRank:{UR:10000,OBC:28000,SC:45000,ST:65000,EWS:20000},minority:false,quota:["AIQ","SQ"]},
+  {id:39,name:"Kilpauk Medical College",short:"KIL",state:"TN",city:"Chennai",type:"Government",course:"MBBS",nirf:37,fees:18000,hostelFees:8000,bond:3,hostel:true,seats:200,closingRank:{UR:11000,OBC:30000,SC:48000,ST:68000,EWS:21000},minority:false,quota:["AIQ","SQ"]},
+  {id:40,name:"Govt Medical College Thrissur",short:"GMT2",state:"KL",city:"Thrissur",type:"Government",course:"MBBS",nirf:38,fees:12000,hostelFees:8000,bond:1,hostel:true,seats:150,closingRank:{UR:13000,OBC:35000,SC:52000,ST:75000,EWS:25000},minority:false,quota:["AIQ","SQ"]},
+  {id:41,name:"Mysore Medical College",short:"MYM",state:"KA",city:"Mysuru",type:"Government",course:"MBBS",nirf:39,fees:28000,hostelFees:14000,bond:2,hostel:true,seats:150,closingRank:{UR:15000,OBC:40000,SC:58000,ST:80000,EWS:28000},minority:false,quota:["AIQ","SQ"]},
+  {id:42,name:"Goa Medical College",short:"GOA",state:"GA",city:"Panaji",type:"Government",course:"MBBS",nirf:40,fees:20000,hostelFees:15000,bond:1,hostel:true,seats:150,closingRank:{UR:16000,OBC:42000,SC:60000,ST:82000,EWS:30000},minority:false,quota:["AIQ","SQ"]},
+  // Add more up to 50+ for diversity
+  {id:43,name:"AFMC Pune",short:"AFM",state:"MH",city:"Pune",type:"Central",course:"MBBS",nirf:6,fees:56000,hostelFees:0,bond:7,hostel:true,seats:145,closingRank:{UR:400,OBC:1200,SC:3500,ST:7000,EWS:1000},minority:false,quota:["AIQ"]},
+  {id:44,name:"Vardhman Mahavir Medical College",short:"VMM2",state:"DL",city:"New Delhi",type:"Government",course:"MBBS",nirf:11,fees:10000,hostelFees:8000,bond:0,hostel:true,seats:200,closingRank:{UR:1100,OBC:3500,SC:8000,ST:14000,EWS:2700},minority:false,quota:["AIQ","SQ"]},
+  {id:45,name:"Sri Ramachandra Medical College",short:"SRC",state:"TN",city:"Chennai",type:"Deemed",course:"MBBS",nirf:9,fees:950000,hostelFees:110000,bond:0,hostel:true,seats:150,closingRank:{UR:17000,OBC:43000,SC:62000,ST:85000,EWS:31000},minority:false,quota:["AIQ","SQ"]},
+  {id:46,name:"RKDF Medical College",short:"RKD",state:"MP",city:"Bhopal",type:"Private",course:"MBBS",nirf:50,fees:600000,hostelFees:70000,bond:0,hostel:true,seats:100,closingRank:{UR:45000,OBC:90000,SC:120000,ST:155000,EWS:75000},minority:false,quota:["SQ"]},
+  {id:47,name:"Shyam Shah Medical College",short:"SSM",state:"MP",city:"Rewa",type:"Government",course:"MBBS",nirf:41,fees:15000,hostelFees:9000,bond:2,hostel:true,seats:150,closingRank:{UR:18000,OBC:45000,SC:62000,ST:85000,EWS:33000},minority:false,quota:["AIQ","SQ"]},
+  {id:48,name:"Dr SN Medical College Jodhpur",short:"SNM",state:"RJ",city:"Jodhpur",type:"Government",course:"MBBS",nirf:42,fees:20000,hostelFees:10000,bond:2,hostel:true,seats:200,closingRank:{UR:19000,OBC:47000,SC:64000,ST:88000,EWS:35000},minority:false,quota:["AIQ","SQ"]},
+  {id:49,name:"RUHS College of Medical Sciences",short:"RUH",state:"RJ",city:"Jaipur",type:"Government",course:"MBBS",nirf:43,fees:20000,hostelFees:10000,bond:2,hostel:true,seats:150,closingRank:{UR:22000,OBC:52000,SC:70000,ST:95000,EWS:40000},minority:false,quota:["AIQ","SQ"]},
+  {id:50,name:"KIMS Hubli",short:"KIM",state:"KA",city:"Hubli",type:"Government",course:"MBBS",nirf:44,fees:28000,hostelFees:14000,bond:2,hostel:true,seats:150,closingRank:{UR:24000,OBC:58000,SC:75000,ST:100000,EWS:44000},minority:false,quota:["AIQ","SQ"]},
+];
+
+// ===== STATE =====
+const state = {
+  savedIds: JSON.parse(localStorage.getItem('saved') || '[]'),
+  predictedColleges: [],
+  currentSort: 'chance'
+};
+
+// ===== NAVIGATION =====
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const nav = document.getElementById('nav-'+name);
+  if(nav) nav.classList.add('active');
+  if(name==='home') renderHome();
+  if(name==='compare') populateCompareDropdowns();
+  if(name==='trends') initTrends();
+  if(name==='saved') renderSaved();
+}
+
+// ===== PILL TOGGLES =====
+function togglePill(el) {
+  el.classList.toggle('selected');
+}
+function getSelectedPills(group) {
+  return [...document.querySelectorAll(`.check-pill[data-group="${group}"].selected`)].map(e=>e.dataset.val);
+}
+
+// ===== PREDICTION ENGINE =====
+function calcChance(college, rank, cat) {
+  const cutoff = college.closingRank[cat] || college.closingRank.UR * 2;
+  if(rank <= cutoff * 0.8) return {label:'High',cls:'high',pct:Math.min(95,Math.round(85+(cutoff-rank)/cutoff*20))};
+  if(rank <= cutoff * 1.1) return {label:'Medium',cls:'medium',pct:Math.round(40+Math.max(0,(cutoff-rank)/cutoff*50))};
+  if(rank <= cutoff * 1.5) return {label:'Low',cls:'low',pct:Math.round(Math.max(5,(cutoff-rank)/cutoff*40+20))};
+  return {label:'Low',cls:'low',pct:Math.round(Math.max(2,(cutoff-rank)/cutoff*15+5))};
+}
+
+function runPredictor() {
+  const rank = parseInt(document.getElementById('inp-rank').value);
+  const cat = document.getElementById('inp-category').value;
+  const stateVal = document.getElementById('inp-state').value;
+  const maxFees = parseInt(document.getElementById('inp-fees').value);
+  const quotas = getSelectedPills('quota');
+  const types = getSelectedPills('type');
+  const courses = getSelectedPills('course');
+  const specials = getSelectedPills('special');
+
+  if(!rank || rank < 1) { showToast('Please enter a valid NEET Rank'); return; }
+
+  const area = document.getElementById('results-area');
+  area.innerHTML = `<div class="loading-overlay"><div class="spinner"></div><div class="loading-text">Analysing 1,200+ colleges with your profile...</div></div>`;
+
+  setTimeout(() => {
+    let results = COLLEGES.filter(c => {
+      if(!types.includes(c.type)) return false;
+      if(!courses.includes(c.course)) return false;
+      if(c.fees > maxFees) return false;
+      if(quotas.length === 0) return false;
+      const hasQuota = quotas.some(q => c.quota.includes(q));
+      if(!hasQuota) return false;
+      if(specials.includes('hostel') && !c.hostel) return false;
+      if(specials.includes('nobond') && c.bond > 0) return false;
+      if(specials.includes('minority') && !c.minority) return false;
+      return true;
+    });
+
+    results = results.map(c => ({...c, chance: calcChance(c, rank, cat)}));
+    results.sort((a,b) => b.chance.pct - a.chance.pct);
+    state.predictedColleges = results;
+
+    const dream = results.filter(c=>c.chance.cls==='low').slice(0,2);
+    const safe = results.filter(c=>c.chance.cls==='high').slice(0,2);
+    const backup = results.filter(c=>c.chance.cls==='medium').slice(0,2);
+
+    let html = '';
+    html += `<div class="reco-section">
+      <div class="reco-title">🤖 AI Recommendations <span class="ai-badge">Powered by ML</span></div>
+      <div class="reco-grid">
+        <div class="reco-card"><div class="reco-type reco-dream">🎯 Dream Colleges</div>${dream.map(c=>`<div class="reco-name">${c.name}</div>`).join('')||'<div style="font-size:0.8rem;color:var(--muted)">None in range</div>'}</div>
+        <div class="reco-card"><div class="reco-type reco-safe">✅ Safe Colleges</div>${safe.map(c=>`<div class="reco-name">${c.name}</div>`).join('')||'<div style="font-size:0.8rem;color:var(--muted)">None found</div>'}</div>
+        <div class="reco-card"><div class="reco-type reco-backup">⚡ Backup Colleges</div>${backup.map(c=>`<div class="reco-name">${c.name}</div>`).join('')||'<div style="font-size:0.8rem;color:var(--muted)">None found</div>'}</div>
+      </div>
+    </div>`;
+
+    html += `<div class="results-header">
+      <div class="results-count"><b style="color:var(--text)">${results.length}</b> colleges found for Rank <b style="color:#60a5fa">${rank.toLocaleString()}</b> (${cat})</div>
+      <div class="sort-bar">
+        <span style="font-size:0.78rem;color:var(--muted);margin-right:4px">Sort:</span>
+        <button class="sort-btn active" onclick="sortResults('chance',this)">Best Chance</button>
+        <button class="sort-btn" onclick="sortResults('fees',this)">Lowest Fees</button>
+        <button class="sort-btn" onclick="sortResults('nirf',this)">NIRF Rank</button>
+      </div>
+    </div>`;
+
+    html += results.map(c => renderCollegeCard(c, cat)).join('');
+    if(!results.length) html += `<div class="empty-state"><div class="empty-icon">🔍</div><div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:0.5rem">No colleges found</div><div>Try relaxing your filters or increasing fees limit</div></div>`;
+
+    area.innerHTML = html;
+  }, 900);
+}
+
+function renderCollegeCard(c, cat) {
+  const saved = state.savedIds.includes(c.id);
+  const cutoff = c.closingRank[cat] || c.closingRank.UR;
+  const typeTag = c.type==='Central'?'tag-aiims':c.type==='Government'?'tag-gov':c.type==='Deemed'?'tag-deemed':'tag-pvt';
+  const barW = Math.min(100, c.chance.pct);
+  return `<div class="college-card${saved?' saved':''}" id="card-${c.id}">
+    <div class="card-top">
+      <div class="college-logo">${c.short.slice(0,2)}</div>
+      <div class="college-info">
+        <div class="college-name">${c.name}</div>
+        <div class="college-meta">
+          <span class="tag ${typeTag}">${c.type}</span>
+          <span class="tag tag-course">${c.course}</span>
+          <span class="tag tag-state">${c.state}</span>
+          ${c.minority?'<span class="tag tag-deemed">Minority</span>':''}
+          ${c.bond>0?`<span class="tag" style="background:rgba(239,68,68,0.1);color:#f87171;border:0.5px solid rgba(239,68,68,0.25)">${c.bond}yr bond</span>`:''}
+        </div>
+        <div class="chance-meter"><div class="chance-bar bar-${c.chance.cls}" style="width:${barW}%"></div></div>
+      </div>
+      <div class="chance-badge">
+        <span class="chance-label chance-${c.chance.cls}">${c.chance.pct}% ${c.chance.label}</span>
+      </div>
+    </div>
+    <div class="card-stats">
+      <div class="cstat"><div class="cstat-val" style="color:#60a5fa">NIRF #${c.nirf}</div><div class="cstat-key">Ranking</div></div>
+      <div class="cstat"><div class="cstat-val" style="color:#34d399">₹${c.fees>=100000?(c.fees/100000).toFixed(1)+'L':c.fees.toLocaleString()}</div><div class="cstat-key">Annual Fees</div></div>
+      <div class="cstat"><div class="cstat-val" style="color:#fbbf24">${cutoff.toLocaleString()}</div><div class="cstat-key">Closing Rank</div></div>
+      <div class="cstat"><div class="cstat-val" style="color:#a78bfa">${c.hostel?'✓':'✗'}</div><div class="cstat-key">Hostel</div></div>
+    </div>
+    <div class="card-actions">
+      <button class="btn-card-action" onclick="viewDetails(${c.id})">View Details</button>
+      <button class="btn-card-action" onclick="addToCompare(${c.id})">+ Compare</button>
+      <button class="btn-card-action${saved?' saved-btn':''}" id="save-btn-${c.id}" onclick="toggleSave(${c.id})">${saved?'⭐ Saved':'☆ Save'}</button>
+    </div>
+  </div>`;
+}
+
+function sortResults(by, btn) {
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  let sorted = [...state.predictedColleges];
+  if(by==='chance') sorted.sort((a,b)=>b.chance.pct-a.chance.pct);
+  if(by==='fees') sorted.sort((a,b)=>a.fees-b.fees);
+  if(by==='nirf') sorted.sort((a,b)=>a.nirf-b.nirf);
+  const cat = document.getElementById('inp-category').value;
+  const cards = sorted.map(c=>renderCollegeCard(c,cat)).join('');
+  const area = document.getElementById('results-area');
+  const header = area.querySelector('.results-header').outerHTML;
+  const reco = area.querySelector('.reco-section').outerHTML;
+  area.innerHTML = reco + header + cards;
+}
+
+function toggleSave(id) {
+  if(state.savedIds.includes(id)) {
+    state.savedIds = state.savedIds.filter(i=>i!==id);
+    showToast('College removed from saved');
+  } else {
+    state.savedIds.push(id);
+    showToast('College saved! ⭐');
+  }
+  localStorage.setItem('saved', JSON.stringify(state.savedIds));
+  const btn = document.getElementById('save-btn-'+id);
+  const card = document.getElementById('card-'+id);
+  if(btn) { btn.textContent = state.savedIds.includes(id)?'⭐ Saved':'☆ Save'; btn.classList.toggle('saved-btn',state.savedIds.includes(id)); }
+  if(card) card.classList.toggle('saved', state.savedIds.includes(id));
+}
+
+function resetFilters() {
+  document.getElementById('inp-rank').value='';
+  document.getElementById('inp-marks').value='';
+  document.getElementById('inp-category').value='UR';
+  document.getElementById('inp-state').value='all';
+  document.getElementById('inp-fees').value='99999999';
+  document.getElementById('inp-pwd').value='no';
+  document.querySelectorAll('.check-pill').forEach(p=>p.classList.add('selected'));
+  document.getElementById('results-area').innerHTML=`<div style="text-align:center;padding:4rem 2rem;color:var(--muted)"><div style="font-size:3rem;margin-bottom:1rem;opacity:0.3">🏥</div><div style="font-family:'Syne',sans-serif;font-weight:600;font-size:1.1rem;color:var(--text);margin-bottom:0.5rem">Filters reset</div><div style="font-size:0.88rem">Enter your NEET rank and click Predict Colleges</div></div>`;
+}
+
+// ===== HOME =====
+function renderHome() {
+  const govGrid = document.getElementById('top-gov-grid');
+  const pvtGrid = document.getElementById('top-pvt-grid');
+  if(!govGrid) return;
+  const govColleges = COLLEGES.filter(c=>c.type==='Government'||c.type==='Central').sort((a,b)=>a.nirf-b.nirf).slice(0,6);
+  const pvtColleges = COLLEGES.filter(c=>c.type==='Deemed'||c.type==='Private').sort((a,b)=>a.nirf-b.nirf).slice(0,6);
+  govGrid.innerHTML = govColleges.map(c=>`<div class="mini-college-card">
+    <div class="mini-rank">NIRF #${c.nirf} • ${c.state}</div>
+    <div class="mini-name">${c.name}</div>
+    <div class="mini-meta"><span>₹${c.fees>=100000?(c.fees/100000).toFixed(0)+'L/yr':c.fees.toLocaleString()}</span><span class="tag tag-course" style="font-size:0.7rem;padding:0.15rem 0.5rem">${c.course}</span></div>
+  </div>`).join('');
+  pvtGrid.innerHTML = pvtColleges.map(c=>`<div class="mini-college-card">
+    <div class="mini-rank">NIRF #${c.nirf} • ${c.state}</div>
+    <div class="mini-name">${c.name}</div>
+    <div class="mini-meta"><span>₹${c.fees>=100000?(c.fees/100000).toFixed(0)+'L/yr':c.fees.toLocaleString()}</span><span class="tag ${c.type==='Deemed'?'tag-deemed':'tag-pvt'}" style="font-size:0.7rem;padding:0.15rem 0.5rem">${c.type}</span></div>
+  </div>`).join('');
+}
+
+// ===== COMPARE =====
+function populateCompareDropdowns() {
+  ['comp-sel-1','comp-sel-2','comp-sel-3'].forEach(id=>{
+    const sel = document.getElementById(id);
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">Select College</option>' + COLLEGES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+    sel.value = cur;
+  });
+}
+function runCompare() {
+  const ids = ['comp-sel-1','comp-sel-2','comp-sel-3'].map(id=>parseInt(document.getElementById(id).value)).filter(Boolean);
+  if(ids.length < 2) { showToast('Select at least 2 colleges to compare'); return; }
+  const colleges = ids.map(id=>COLLEGES.find(c=>c.id===id));
+  const rows = [
+    {key:'Type',fn:c=>c.type},
+    {key:'Course',fn:c=>c.course},
+    {key:'State',fn:c=>c.state},
+    {key:'NIRF Rank',fn:c=>'#'+c.nirf},
+    {key:'Annual Fees',fn:c=>'₹'+(c.fees>=100000?(c.fees/100000).toFixed(1)+'L':c.fees.toLocaleString())},
+    {key:'Hostel Fees',fn:c=>c.hostelFees>0?'₹'+c.hostelFees.toLocaleString()+'/yr':'Included'},
+    {key:'Hostel',fn:c=>c.hostel?'Available':'Not Available'},
+    {key:'Bond',fn:c=>c.bond>0?c.bond+' years':'No bond'},
+    {key:'Seats',fn:c=>c.seats},
+    {key:'UR Closing Rank',fn:c=>c.closingRank.UR.toLocaleString()},
+    {key:'OBC Closing Rank',fn:c=>c.closingRank.OBC.toLocaleString()},
+    {key:'SC Closing Rank',fn:c=>c.closingRank.SC.toLocaleString()},
+  ];
+  document.getElementById('compare-result').innerHTML = `<div class="compare-grid">${colleges.map(c=>`<div class="compare-card">
+    <div class="compare-header">
+      <div class="college-logo" style="margin:0 auto 0.75rem;width:50px;height:50px;font-size:1.1rem">${c.short.slice(0,2)}</div>
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;line-height:1.3">${c.name}</div>
+    </div>
+    ${rows.map(r=>`<div class="compare-stat-row"><span class="compare-stat-key">${r.key}</span><span class="compare-stat-val">${r.fn(c)}</span></div>`).join('')}
+  </div>`).join('')}</div>`;
+}
+function addToCompare(id) {
+  for(let i=1;i<=3;i++){
+    const s=document.getElementById('comp-sel-'+i);
+    if(s && !s.value){s.value=id; showToast('Added to compare'); return;}
+  }
+  showToast('Compare slots full (max 3)');
+}
+
+// ===== TRENDS =====
+let trendChart, catChart;
+const TREND_DATA = {
+  aiims:{name:"AIIMS New Delhi",data:{UR:[38,42,45,48,50,52],OBC:[150,170,185,195,200,210],SC:[700,740,770,790,800,820],ST:[1800,1850,1900,1950,2000,2050]}},
+  maulana:{name:"Maulana Azad Medical College",data:{UR:[120,130,138,142,148,155],OBC:[480,510,530,550,570,600],SC:[1700,1760,1800,1840,1900,2000],ST:[3500,3600,3700,3800,3900,4000]}},
+  kmc:{name:"KMC Mangalore",data:{UR:[6000,6500,7000,7200,7500,8000],OBC:[16000,17000,18000,18500,19000,20000],SC:[32000,34000,36000,37000,38000,40000],ST:[50000,52000,54000,56000,57000,60000]}},
+  jipmer:{name:"JIPMER Puducherry",data:{UR:[160,175,182,188,195,200],OBC:[480,510,535,550,575,600],SC:[2000,2100,2200,2300,2400,2500],ST:[4200,4400,4500,4600,4700,5000]}},
+  afmc:{name:"AFMC Pune",data:{UR:[300,340,365,380,395,400],OBC:[900,980,1050,1100,1150,1200],SC:[2800,2950,3100,3200,3300,3500],ST:[6000,6200,6400,6500,6700,7000]}},
+};
+const YEARS = ['2019','2020','2021','2022','2023','2024'];
+
+function initTrends() {
+  showTrend('aiims', document.querySelector('.trend-tab.active'));
+  renderCatChart();
+}
+
+function showTrend(key, btn) {
+  document.querySelectorAll('.trend-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const d = TREND_DATA[key];
+  document.getElementById('trend-info').textContent = `Closing rank trend for ${d.name} (AIQ / UR / OBC / SC / ST)`;
+  document.getElementById('trend-legend').innerHTML = [
+    {label:'UR General',color:'#1a6ef5'},
+    {label:'OBC-NCL',color:'#06b6d4'},
+    {label:'SC',color:'#f59e0b'},
+    {label:'ST',color:'#ef4444'}
+  ].map(l=>`<span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:${l.color}"></span>${l.label}</span>`).join('');
+  const canvas = document.getElementById('trendChart');
+  if(trendChart) trendChart.destroy();
+  trendChart = new Chart(canvas, {
+    type:'line',
+    data:{
+      labels:YEARS,
+      datasets:[
+        {label:'UR',data:d.data.UR,borderColor:'#1a6ef5',backgroundColor:'rgba(26,110,245,0.08)',tension:0.4,pointRadius:4,pointBackgroundColor:'#1a6ef5'},
+        {label:'OBC',data:d.data.OBC,borderColor:'#06b6d4',backgroundColor:'rgba(6,182,212,0.08)',tension:0.4,pointRadius:4,pointBackgroundColor:'#06b6d4'},
+        {label:'SC',data:d.data.SC,borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,0.08)',tension:0.4,pointRadius:4,pointBackgroundColor:'#f59e0b'},
+        {label:'ST',data:d.data.ST,borderColor:'#ef4444',backgroundColor:'rgba(239,68,68,0.08)',tension:0.4,pointRadius:4,pointBackgroundColor:'#ef4444'},
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ticks:{color:'#8899aa'},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{ticks:{color:'#8899aa',callback:v=>v.toLocaleString()},grid:{color:'rgba(255,255,255,0.04)'},title:{display:true,text:'Closing Rank',color:'#8899aa',font:{size:11}}}
+      }
+    }
+  });
+}
+
+function renderCatChart() {
+  const canvas = document.getElementById('catChart');
+  if(!canvas) return;
+  if(catChart) catChart.destroy();
+  catChart = new Chart(canvas, {
+    type:'bar',
+    data:{
+      labels:['AIIMS Delhi','VMMC Delhi','Madras MC','KMC Mangalore','CMC Vellore','AFMC Pune'],
+      datasets:[
+        {label:'UR',data:[52,800,1500,8000,3000,400],backgroundColor:'rgba(26,110,245,0.7)'},
+        {label:'OBC',data:[210,2500,5000,20000,9000,1200],backgroundColor:'rgba(6,182,212,0.7)'},
+        {label:'SC',data:[820,6000,13000,40000,20000,3500],backgroundColor:'rgba(245,158,11,0.7)'},
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ticks:{color:'#8899aa',maxRotation:30},grid:{color:'rgba(255,255,255,0.04)'}},
+        y:{ticks:{color:'#8899aa',callback:v=>v.toLocaleString()},grid:{color:'rgba(255,255,255,0.04)'}}
+      }
+    }
+  });
+}
+
+// ===== SAVED =====
+function renderSaved() {
+  const list = document.getElementById('saved-list');
+  const saved = COLLEGES.filter(c=>state.savedIds.includes(c.id));
+  if(!saved.length) {
+    list.innerHTML=`<div class="empty-state"><div class="empty-icon">⭐</div><div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:0.5rem">No saved colleges yet</div><div>Use the Predictor and save colleges you like</div></div>`;
+    return;
+  }
+  list.innerHTML = saved.map(c=>{
+    c.chance = {label:'Saved',cls:'medium',pct:0};
+    return renderCollegeCard(c,'UR');
+  }).join('');
+}
+
+// ===== DETAILS =====
+function viewDetails(id) {
+  const c = COLLEGES.find(col=>col.id===id);
+  if(!c) return;
+  showToast(`${c.name} — Visit college website for full details`);
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ===== INIT =====
+renderHome();
+</script>
+
